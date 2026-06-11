@@ -1,6 +1,6 @@
 "use client";
 
-import { useChat } from "ai/react";
+import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Send, Bot, User, Bookmark, Sparkles, ChefHat } from "lucide-react";
@@ -43,19 +43,30 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full" style={{ background: "#f8f7ff" }}>
       {/* Top bar */}
-      <div className="flex items-center gap-3 px-6 py-4 shrink-0"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(15,18,25,0.5)" }}>
-        <div className="h-7 w-7 rounded-lg flex items-center justify-center"
-          style={{ background: "rgba(124,92,252,0.15)", border: "1px solid rgba(124,92,252,0.25)" }}>
-          <ChefHat className="h-4 w-4" style={{ color: "#9b7dff" }} />
+      <div
+        className="flex items-center gap-3 px-6 py-4 shrink-0"
+        style={{
+          borderBottom: "1px solid rgba(108,71,255,0.1)",
+          background: "rgba(255,255,255,0.8)",
+          backdropFilter: "blur(12px)",
+        }}
+      >
+        <div
+          className="h-7 w-7 rounded-lg flex items-center justify-center"
+          style={{
+            background: "rgba(108,71,255,0.1)",
+            border: "1px solid rgba(108,71,255,0.2)",
+          }}
+        >
+          <ChefHat className="h-4 w-4" style={{ color: "#6c47ff" }} />
         </div>
         <div>
-          <h1 className="text-sm font-semibold" style={{ color: "rgba(248,250,252,0.9)" }}>
+          <h1 className="text-sm font-semibold" style={{ color: "#1a1535" }}>
             Generate Recipe
           </h1>
-          <p className="text-xs" style={{ color: "rgba(100,116,139,0.7)" }}>
+          <p className="text-xs" style={{ color: "#6e6a8a" }}>
             Tell Culina AI what you have in your kitchen
           </p>
         </div>
@@ -71,16 +82,23 @@ export default function ChatPage() {
               transition={{ duration: 0.6 }}
               className="flex flex-col items-center justify-center h-full min-h-[400px] text-center space-y-6"
             >
-              <div className="h-16 w-16 rounded-2xl flex items-center justify-center"
-                style={{ background: "rgba(124,92,252,0.1)", border: "1px solid rgba(124,92,252,0.2)", boxShadow: "0 0 40px rgba(124,92,252,0.1)" }}>
-                <Sparkles className="h-8 w-8" style={{ color: "#9b7dff" }} />
+              <div
+                className="h-16 w-16 rounded-2xl flex items-center justify-center"
+                style={{
+                  background: "rgba(108,71,255,0.08)",
+                  border: "1px solid rgba(108,71,255,0.15)",
+                  boxShadow: "0 0 40px rgba(108,71,255,0.08)",
+                }}
+              >
+                <Sparkles className="h-8 w-8" style={{ color: "#6c47ff" }} />
               </div>
               <div>
-                <h2 className="text-xl font-bold mb-2" style={{ color: "rgba(248,250,252,0.9)" }}>
+                <h2 className="text-xl font-bold mb-2" style={{ color: "#1a1535" }}>
                   Hello! I&apos;m Culina AI.
                 </h2>
-                <p className="text-sm max-w-xs" style={{ color: "rgba(100,116,139,0.8)" }}>
-                  Tell me what ingredients you have, or what you&apos;re craving — I&apos;ll craft the perfect recipe.
+                <p className="text-sm max-w-xs" style={{ color: "#6e6a8a" }}>
+                  Tell me what ingredients you have, or what you&apos;re craving — I&apos;ll craft
+                  the perfect recipe.
                 </p>
               </div>
 
@@ -96,15 +114,21 @@ export default function ChatPage() {
                     key={suggestion}
                     className="rounded-full px-3 py-1.5 text-xs font-medium transition-all"
                     style={{
-                      background: "rgba(124,92,252,0.08)",
-                      border: "1px solid rgba(124,92,252,0.18)",
-                      color: "rgba(166,140,255,0.85)",
+                      background: "rgba(108,71,255,0.06)",
+                      border: "1px solid rgba(108,71,255,0.15)",
+                      color: "#6c47ff",
                     }}
                     onClick={() => {
                       handleInputChange({ target: { value: suggestion } } as any);
                     }}
-                    onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.background = "rgba(124,92,252,0.15)"}
-                    onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.background = "rgba(124,92,252,0.08)"}
+                    onMouseEnter={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "rgba(108,71,255,0.12)")
+                    }
+                    onMouseLeave={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "rgba(108,71,255,0.06)")
+                    }
                   >
                     {suggestion}
                   </button>
@@ -122,46 +146,60 @@ export default function ChatPage() {
                   className={`flex gap-3 ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   {m.role === "assistant" && (
-                    <div className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
-                      style={{ background: "rgba(124,92,252,0.12)", border: "1px solid rgba(124,92,252,0.2)" }}>
-                      <Bot size={15} style={{ color: "#9b7dff" }} />
+                    <div
+                      className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
+                      style={{
+                        background: "rgba(108,71,255,0.1)",
+                        border: "1px solid rgba(108,71,255,0.18)",
+                      }}
+                    >
+                      <Bot size={15} style={{ color: "#6c47ff" }} />
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${m.role === "user" ? "rounded-tr-sm" : "rounded-tl-sm"}`}
+                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                      m.role === "user" ? "rounded-tr-sm" : "rounded-tl-sm"
+                    }`}
                     style={
                       m.role === "user"
                         ? {
-                            background: "rgba(124,92,252,0.18)",
-                            border: "1px solid rgba(124,92,252,0.25)",
-                            color: "rgba(220,215,255,0.92)",
+                            background: "rgba(108,71,255,0.1)",
+                            border: "1px solid rgba(108,71,255,0.18)",
+                            color: "#3d3760",
                           }
                         : {
-                            background: "rgba(26,29,36,0.9)",
-                            border: "1px solid rgba(255,255,255,0.07)",
+                            background: "#ffffff",
+                            border: "1px solid rgba(108,71,255,0.1)",
+                            boxShadow: "0 2px 12px rgba(108,71,255,0.06)",
                           }
                     }
                   >
-                    <div
-                      className="prose prose-sm max-w-none"
-                      style={{ color: m.role === "user" ? "rgba(220,215,255,0.92)" : "rgba(200,210,230,0.85)" }}
-                    >
+                    <div className="prose prose-sm max-w-none" style={{ color: "#3d3760" }}>
                       <ReactMarkdown>{m.content}</ReactMarkdown>
                     </div>
 
                     {m.role === "assistant" && !isLoading && (
-                      <div className="mt-3 pt-3 flex justify-end" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+                      <div
+                        className="mt-3 pt-3 flex justify-end"
+                        style={{ borderTop: "1px solid rgba(108,71,255,0.08)" }}
+                      >
                         <button
                           className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all"
                           style={{
-                            background: "rgba(16,185,129,0.08)",
+                            background: "rgba(16,185,129,0.07)",
                             border: "1px solid rgba(16,185,129,0.2)",
-                            color: "rgba(52,211,153,0.85)",
+                            color: "#059669",
                           }}
                           onClick={() => saveRecipe(m.content)}
-                          onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.background = "rgba(16,185,129,0.15)"}
-                          onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.background = "rgba(16,185,129,0.08)"}
+                          onMouseEnter={(e) =>
+                            ((e.currentTarget as HTMLElement).style.background =
+                              "rgba(16,185,129,0.13)")
+                          }
+                          onMouseLeave={(e) =>
+                            ((e.currentTarget as HTMLElement).style.background =
+                              "rgba(16,185,129,0.07)")
+                          }
                         >
                           <Bookmark className="h-3 w-3" />
                           Save Recipe
@@ -171,9 +209,14 @@ export default function ChatPage() {
                   </div>
 
                   {m.role === "user" && (
-                    <div className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
-                      style={{ background: "rgba(76,201,240,0.12)", border: "1px solid rgba(76,201,240,0.2)" }}>
-                      <User size={15} style={{ color: "#4cc9f0" }} />
+                    <div
+                      className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
+                      style={{
+                        background: "rgba(59,189,232,0.1)",
+                        border: "1px solid rgba(59,189,232,0.2)",
+                      }}
+                    >
+                      <User size={15} style={{ color: "#3bbde8" }} />
                     </div>
                   )}
                 </motion.div>
@@ -181,18 +224,36 @@ export default function ChatPage() {
             </AnimatePresence>
           )}
 
+          {/* Typing indicator */}
           {isLoading && (
             <div className="flex gap-3 justify-start">
-              <div className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
-                style={{ background: "rgba(124,92,252,0.12)", border: "1px solid rgba(124,92,252,0.2)" }}>
-                <Bot size={15} style={{ color: "#9b7dff" }} />
+              <div
+                className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center"
+                style={{
+                  background: "rgba(108,71,255,0.1)",
+                  border: "1px solid rgba(108,71,255,0.18)",
+                }}
+              >
+                <Bot size={15} style={{ color: "#6c47ff" }} />
               </div>
-              <div className="rounded-2xl rounded-tl-sm px-5 py-4"
-                style={{ background: "rgba(26,29,36,0.9)", border: "1px solid rgba(255,255,255,0.07)" }}>
+              <div
+                className="rounded-2xl rounded-tl-sm px-5 py-4"
+                style={{
+                  background: "#ffffff",
+                  border: "1px solid rgba(108,71,255,0.1)",
+                  boxShadow: "0 2px 12px rgba(108,71,255,0.06)",
+                }}
+              >
                 <div className="flex gap-1.5 items-center">
                   {[0, 0.15, 0.3].map((delay, i) => (
-                    <div key={i} className="h-2 w-2 rounded-full animate-bounce"
-                      style={{ background: "rgba(124,92,252,0.5)", animationDelay: `${delay}s` }} />
+                    <div
+                      key={i}
+                      className="h-2 w-2 rounded-full animate-bounce"
+                      style={{
+                        background: "rgba(108,71,255,0.4)",
+                        animationDelay: `${delay}s`,
+                      }}
+                    />
                   ))}
                 </div>
               </div>
@@ -206,27 +267,29 @@ export default function ChatPage() {
       {/* Input bar */}
       <div className="shrink-0 px-4 pb-6 pt-2">
         <div className="max-w-2xl mx-auto">
-          <form onSubmit={handleSubmit} className="flex gap-2 items-center rounded-2xl p-2"
+          <form
+            onSubmit={handleSubmit}
+            className="flex gap-2 items-center rounded-2xl p-2"
             style={{
-              background: "rgba(26,29,36,0.9)",
-              border: "1px solid rgba(255,255,255,0.09)",
-              backdropFilter: "blur(12px)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.2)",
-            }}>
+              background: "#ffffff",
+              border: "1px solid rgba(108,71,255,0.15)",
+              boxShadow: "0 4px 24px rgba(108,71,255,0.08)",
+            }}
+          >
             <Input
               value={input}
               onChange={handleInputChange}
               placeholder="I have chicken, garlic, and heavy cream..."
               className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 px-3 text-sm"
-              style={{ color: "rgba(248,250,252,0.85)" }}
+              style={{ color: "#1a1535" }}
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 transition-all disabled:opacity-40"
               style={{
-                background: "linear-gradient(135deg, #7c5cfc, #6344d4)",
-                boxShadow: input.trim() ? "0 0 20px rgba(124,92,252,0.3)" : "none",
+                background: "linear-gradient(135deg, #6c47ff, #5535d4)",
+                boxShadow: input.trim() ? "0 4px 16px rgba(108,71,255,0.35)" : "none",
               }}
             >
               <Send size={15} style={{ color: "#fff" }} />

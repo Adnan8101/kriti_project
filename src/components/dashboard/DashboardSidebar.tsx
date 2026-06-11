@@ -10,36 +10,36 @@ const navItems = [
   { href: "/dashboard/recipes", label: "My Recipes", icon: BookOpen, exact: false },
 ];
 
-export function DashboardSidebar({ user }: { user: { name?: string | null; email?: string | null } }) {
+export function DashboardSidebar({
+  user,
+}: {
+  user: { name?: string | null; email?: string | null };
+}) {
   const pathname = usePathname();
 
   return (
     <aside
       className="w-60 hidden md:flex flex-col shrink-0"
       style={{
-        background: "rgba(10, 11, 16, 0.95)",
-        borderRight: "1px solid rgba(255,255,255,0.06)",
-        backdropFilter: "blur(20px)",
+        background: "#ffffff",
+        borderRight: "1px solid rgba(108,71,255,0.1)",
       }}
     >
       {/* Logo */}
       <div
         className="p-5 flex items-center gap-2.5"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
+        style={{ borderBottom: "1px solid rgba(108,71,255,0.08)" }}
       >
         <div
           className="flex h-7 w-7 items-center justify-center rounded-lg"
           style={{
-            background: "linear-gradient(135deg, #7c5cfc, #6344d4)",
-            boxShadow: "0 0 16px rgba(124,92,252,0.3)",
+            background: "linear-gradient(135deg, #6c47ff, #5535d4)",
+            boxShadow: "0 4px 12px rgba(108,71,255,0.3)",
           }}
         >
           <ChefHat size={15} style={{ color: "#fff" }} />
         </div>
-        <span
-          className="text-sm font-semibold tracking-tight"
-          style={{ color: "rgba(248,250,252,0.9)" }}
-        >
+        <span className="text-sm font-semibold tracking-tight" style={{ color: "#1a1535" }}>
           Culina AI
         </span>
       </div>
@@ -56,7 +56,9 @@ export function DashboardSidebar({ user }: { user: { name?: string | null; email
             <Link
               key={item.href}
               href={item.href}
-              className={`sidebar-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${isActive ? "active" : ""}`}
+              className={`sidebar-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
+                isActive ? "active" : ""
+              }`}
             >
               <Icon size={16} />
               {item.label}
@@ -66,29 +68,26 @@ export function DashboardSidebar({ user }: { user: { name?: string | null; email
       </nav>
 
       {/* User info */}
-      <div className="p-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <div className="p-3" style={{ borderTop: "1px solid rgba(108,71,255,0.08)" }}>
         <div
           className="flex items-center gap-3 px-3 py-2.5 rounded-xl"
-          style={{ background: "rgba(255,255,255,0.03)" }}
+          style={{ background: "rgba(108,71,255,0.04)" }}
         >
           <div
             className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
             style={{
-              background: "rgba(124,92,252,0.18)",
-              border: "1px solid rgba(124,92,252,0.28)",
-              color: "#9b7dff",
+              background: "rgba(108,71,255,0.12)",
+              border: "1px solid rgba(108,71,255,0.2)",
+              color: "#6c47ff",
             }}
           >
             {user.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
           <div className="flex flex-col flex-1 overflow-hidden">
-            <span
-              className="text-xs font-medium truncate"
-              style={{ color: "rgba(248,250,252,0.85)" }}
-            >
+            <span className="text-xs font-medium truncate" style={{ color: "#1a1535" }}>
               {user.name || "User"}
             </span>
-            <span className="text-xs truncate" style={{ color: "rgba(100,116,139,0.65)" }}>
+            <span className="text-xs truncate" style={{ color: "#6e6a8a" }}>
               {user.email || ""}
             </span>
           </div>
