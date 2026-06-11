@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = await streamText({
-    model: google("gemini-1.5-pro-latest"),
+    model: google("gemini-2.5-flash"),
     messages,
     system: `You are Culina AI, a professional world-class chef and recipe generator.
 Analyze the user's prompt (ingredients, cuisine, dietary needs, etc.) and generate an extraordinary recipe.
